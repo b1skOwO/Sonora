@@ -1,7 +1,8 @@
 import React, {useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import {Download, Spotify, Youtube} from '../../../lib/icons';
-import {Card} from '../primitives';
+import {useSettingsStore} from '../../../stores/settings';
+import {Card, Row, Toggle} from '../primitives';
 
 const YMImportDialogLazy = React.lazy(() => import('../../music/YMImportDialog'));
 const YoutubeImportDialogLazy = React.lazy(() => import('../../music/YoutubeImportDialog'));
@@ -12,6 +13,8 @@ export function ImportCard() {
     const [ymOpen, setYmOpen] = useState(false);
     const [ytOpen, setYtOpen] = useState(false);
     const [spOpen, setSpOpen] = useState(false);
+    const excludeInstrumentals = useSettingsStore((s) => s.excludeInstrumentals);
+    const setExcludeInstrumentals = useSettingsStore((s) => s.setExcludeInstrumentals);
 
     return (
         <Card title={t('settings.import')} icon={<Download size={17}/>}>
@@ -39,6 +42,17 @@ export function ImportCard() {
                     <Spotify size={15} className="text-[#1db954]"/>
                     {t('settings.importSpotify')}
                 </button>
+            </div>
+            <div className="mt-5 pt-5 border-t border-white/[0.05]">
+                <Row
+                    title={t('settings.excludeInstrumentals')}
+                    desc={t('settings.excludeInstrumentalsDesc')}
+                >
+                    <Toggle
+                        checked={excludeInstrumentals}
+                        onChange={() => setExcludeInstrumentals(!excludeInstrumentals)}
+                    />
+                </Row>
             </div>
             {ymOpen && (
                 <React.Suspense fallback={null}>

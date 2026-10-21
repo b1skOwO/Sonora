@@ -98,6 +98,8 @@ export interface SettingsState {
   keepInTray: boolean;
   /** Check GitHub releases for a newer build on startup. */
   autoCheckUpdates: boolean;
+  /** Skip imported tracks whose title names an instrumental version. */
+  excludeInstrumentals: boolean;
   setAccentColor: (color: string) => void;
   setBgPrimary: (bg: string) => void;
   setThemePreset: (id: ThemePreset) => void;
@@ -137,6 +139,7 @@ export interface SettingsState {
   setDisableGpu: (v: boolean) => void;
   setKeepInTray: (v: boolean) => void;
   setAutoCheckUpdates: (v: boolean) => void;
+  setExcludeInstrumentals: (v: boolean) => void;
   resetTheme: () => void;
 }
 
@@ -180,6 +183,7 @@ const DEFAULTS = {
   disableGpu: false,
   keepInTray: false,
   autoCheckUpdates: true,
+  excludeInstrumentals: false,
 };
 
 export const useSettingsStore = create<SettingsState>()(
@@ -246,6 +250,7 @@ export const useSettingsStore = create<SettingsState>()(
       setDisableGpu: (disableGpu) => set({ disableGpu }),
       setKeepInTray: (keepInTray) => set({ keepInTray }),
       setAutoCheckUpdates: (autoCheckUpdates) => set({ autoCheckUpdates }),
+      setExcludeInstrumentals: (excludeInstrumentals) => set({ excludeInstrumentals }),
       resetTheme: () =>
         set({
           accentColor: DEFAULTS.accentColor,
@@ -326,6 +331,7 @@ export const useSettingsStore = create<SettingsState>()(
         disableGpu: s.disableGpu,
         keepInTray: s.keepInTray,
         autoCheckUpdates: s.autoCheckUpdates,
+        excludeInstrumentals: s.excludeInstrumentals,
       }),
     },
   ),

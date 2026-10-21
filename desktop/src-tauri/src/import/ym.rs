@@ -87,14 +87,22 @@ fn emit_progress(
     .ok();
 }
 
+/// The "exclude instrumentals" setting: skip tracks whose title names an
+/// instrumental version.
+fn is_instrumental_title(title: &str) -> bool {
+    title.to_ascii_lowercase().contains("instrumental")
+}
+
 #[tauri::command]
 pub async fn ym_import_start(
     ym_token: String,
     backend_url: String,
     session_id: String,
+    exclude_instrumentals: Option<bool>,
     app: AppHandle,
 ) -> Result<(), String> {
     CANCEL_FLAG.store(false, Ordering::Relaxed);
+    let exclude_instrumentals = exclude_instrumentals.unwrap_or(false);
 
     let client = wreq::Client::new();
 
@@ -205,6 +213,11 @@ pub async fn ym_import_start(
 
             let current_track = format!("{} - {}", artist, title);
 
+            if exclude_instrumentals && is_instrumental_title(title) {
+                emit_progress(&app, total, processed, found, not_found, current_track);
+                continue;
+            }
+
             // Primary query keeps the artist credit; when that finds nothing,
             // retry with the bare title — re-uploads on SoundCloud often carry
             // a different artist name, and a re-upload beats "not found".
@@ -289,4 +302,16 @@ pub async fn ym_import_start(
 #[tauri::command]
 pub fn ym_import_stop() {
     CANCEL_FLAG.store(true, Ordering::Relaxed);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::is_instrumental_title;
+
+    #[test]
+    fn detects_instrumental_titles() {
+        assert!(is_instrumental_title("Song (Instrumental)"));
+        assert!(is_instrumental_title("INSTRUMENTAL"));
+        assert!(!is_instrumental_title("Song (Live)"));
+    }
 }

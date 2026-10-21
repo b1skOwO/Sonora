@@ -758,7 +758,9 @@
     "import": "Импорт",
     "importYandex": "Импорт из Yandex Music",
     "importYoutube": "Импорт из YouTube",
-    "importSpotify": "Импорт из Spotify"
+    "importSpotify": "Импорт из Spotify",
+    "excludeInstrumentals": "Исключать инструменталы",
+    "excludeInstrumentalsDesc": "Пропускать импортируемые треки, в названии которых есть «instrumental»."
   },
   "eq": {
     "title": "Эквалайзер",
@@ -810,8 +812,8 @@
     "backgroundHint": "Импорт идет в фоне, окно можно закрыть"
   },
   "yt": {
-    "instructions": "Вставьте ссылку на плейлист или видео YouTube",
-    "hint": "Плейлист импортируется сразу; аудио каждого трека скачивается через yt-dlp при первом воспроизведении.",
+    "instructions": "Вставьте ссылку на плейлист, видео или канал YouTube",
+    "hint": "Плейлисты, видео и каналы импортируются сразу. У каналов добавляются релизы; аудио каждого трека скачивается через yt-dlp при первом воспроизведении.",
     "urlPlaceholder": "https://www.youtube.com/playlist?list=...",
     "import": "Импорт",
     "importing": "Читаю плейлист...",
@@ -839,6 +841,10 @@
     "replacedCount_one": "{{count}} трек заменён на версию с канала артиста",
     "replacedCount_few": "{{count}} трека заменено на версию с канала артиста",
     "replacedCount_many": "{{count}} треков заменено на версию с канала артиста",
+    "filteredCount_one": "{{count}} инструментальный трек пропущен",
+    "filteredCount_few": "{{count}} инструментальных трека пропущено",
+    "filteredCount_many": "{{count}} инструментальных треков пропущено",
+    "allFiltered": "Все треки отфильтрованы — импортировать нечего.",
     "cancelUpgrade": "Стоп"
   },
   "ytHome": {

@@ -10,6 +10,7 @@ import type { Track } from '../stores/player';
 import { ApiError } from './api-client';
 import { edgeFetch } from './edge';
 import type { Playlist, SCUser } from './hooks';
+import { filterInstrumentals } from './import-filter';
 
 const SC_WEB_BASE = 'https://soundcloud.com';
 const SC_API_V2 = 'https://api-v2.soundcloud.com';
@@ -446,7 +447,12 @@ export async function importPublicPlaylist(reference: string): Promise<Playlist>
     throw new Error('This SoundCloud link is not a public playlist');
   }
   const mapped = mapPublicPlaylist(playlist, true);
-  mapped.tracks = await hydratePublicTracks(mapped.tracks);
+  mapped.tracks = filterInstrumentals(
+    await hydratePublicTracks(mapped.tracks),
+    (track) => track.title,
+  );
+  mapped.track_count = mapped.tracks.length;
+  mapped.duration = mapped.tracks.reduce((sum, track) => sum + (track.duration ?? 0), 0);
   return mapped;
 }
 
@@ -462,13 +468,16 @@ export async function importPublicLikesPlaylist(reference: string): Promise<Play
     `/users/${profile.id}/likes`,
     { limit: '200' },
   );
-  const tracks = (payload.collection ?? [])
-    .map(
-      (item): Record<string, unknown> =>
-        item.kind === 'like' && item.track ? (item.track as Record<string, unknown>) : item,
-    )
-    .filter((item) => item.kind === 'track')
-    .map((item) => normalizePublicTrack(item));
+  const tracks = filterInstrumentals(
+    (payload.collection ?? [])
+      .map(
+        (item): Record<string, unknown> =>
+          item.kind === 'like' && item.track ? (item.track as Record<string, unknown>) : item,
+      )
+      .filter((item) => item.kind === 'track')
+      .map((item) => normalizePublicTrack(item)),
+    (track) => track.title,
+  );
   const accountId = Number(profile.id);
   const accountName = String(profile.username ?? profile.permalink ?? 'SoundCloud');
   return {

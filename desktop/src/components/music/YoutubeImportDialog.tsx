@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import { proxiedAssetUrl } from '../../lib/asset-url';
 import { updateYtDlp } from '../../lib/cache';
 import { X, Youtube } from '../../lib/icons';
+import { filterInstrumentals } from '../../lib/import-filter';
 import { fetchYoutubePlaylist, YOUTUBE_PLAYLIST_PREFIX, ytEntryToTrack } from '../../lib/youtube';
 import { type UpgradeProgress, upgradeYoutubeEntries } from '../../lib/youtube-upgrade';
 import type { LocalPlaylist } from '../../stores/local-playlists';
@@ -34,6 +35,7 @@ function YoutubeImportDialog({
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<LocalPlaylist | null>(null);
   const [replaced, setReplaced] = useState(0);
+  const [skipped, setSkipped] = useState(0);
   const [replaceOfficial, setReplaceOfficial] = useState(true);
   const cancelRef = useRef(false);
 
@@ -45,6 +47,7 @@ function YoutubeImportDialog({
       setError(null);
       setResult(null);
       setReplaced(0);
+      setSkipped(0);
       setProgress(null);
     }
   }, [busy, open]);
@@ -58,9 +61,11 @@ function YoutubeImportDialog({
     setResult(null);
     setProgress(null);
     setReplaced(0);
+    setSkipped(0);
     try {
       const playlist = await fetchYoutubePlaylist(trimmed);
-      let entries = playlist.entries;
+      let entries = filterInstrumentals(playlist.entries, (entry) => entry.title);
+      const skippedCount = playlist.entries.length - entries.length;
       let replacedCount = 0;
       if (replaceOfficial && entries.length > 0) {
         setPhase('upgrade');
@@ -72,6 +77,11 @@ function YoutubeImportDialog({
         replacedCount = outcome.replaced;
       }
       const tracks = entries.map((entry) => ytEntryToTrack(entry, playlist.uploader));
+      if (tracks.length === 0) {
+        setSkipped(skippedCount);
+        setError(t('yt.allFiltered'));
+        return;
+      }
       const local: LocalPlaylist = {
         id: `${YOUTUBE_PLAYLIST_PREFIX}${playlist.id ?? Date.now().toString(36)}`,
         title: playlist.title,
@@ -84,6 +94,7 @@ function YoutubeImportDialog({
       };
       useLocalPlaylistsStore.getState().upsert(local);
       setReplaced(replacedCount);
+      setSkipped(skippedCount);
       setResult(local);
     } catch (e) {
       setError(formatError(e));
@@ -91,7 +102,7 @@ function YoutubeImportDialog({
       setPhase('idle');
       setProgress(null);
     }
-  }, [url, replaceOfficial]);
+  }, [replaceOfficial, t, url]);
 
   const handlePlay = useCallback(() => {
     if (!result || result.tracks.length === 0) return;
@@ -158,6 +169,11 @@ function YoutubeImportDialog({
                   {replaced > 0 && (
                     <p className="text-[11px] mt-0.5 text-accent/85">
                       {t('yt.replacedCount', { count: replaced })}
+                    </p>
+                  )}
+                  {skipped > 0 && (
+                    <p className="text-[11px] mt-0.5 text-white/40">
+                      {t('yt.filteredCount', { count: skipped })}
                     </p>
                   )}
                 </div>

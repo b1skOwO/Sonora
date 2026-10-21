@@ -762,7 +762,9 @@
     "import": "Import",
     "importYandex": "Import from Yandex Music",
     "importYoutube": "Import from YouTube",
-    "importSpotify": "Import from Spotify"
+    "importSpotify": "Import from Spotify",
+    "excludeInstrumentals": "Exclude instrumentals",
+    "excludeInstrumentalsDesc": "Skip imported tracks whose title contains \"instrumental\"."
   },
   "eq": {
     "title": "Equalizer",
@@ -814,8 +816,8 @@
     "backgroundHint": "Import continues in the background. You can close this window"
   },
   "yt": {
-    "instructions": "Paste a YouTube playlist or video link",
-    "hint": "The playlist is imported right away; each track's audio is downloaded by yt-dlp on first play.",
+    "instructions": "Paste a YouTube playlist, video, or channel link",
+    "hint": "Playlists, videos and channels import right away. Channels include their Releases tab; each track's audio is downloaded by yt-dlp on first play.",
     "urlPlaceholder": "https://www.youtube.com/playlist?list=...",
     "import": "Import",
     "importing": "Reading playlist...",
@@ -842,6 +844,9 @@
     "replacedShort": "replaced",
     "replacedCount_one": "{{count}} track replaced with the artist's upload",
     "replacedCount_other": "{{count}} tracks replaced with the artist's upload",
+    "filteredCount_one": "{{count}} instrumental track skipped",
+    "filteredCount_other": "{{count}} instrumental tracks skipped",
+    "allFiltered": "Every track was filtered out — nothing to import.",
     "cancelUpgrade": "Stop"
   },
   "ytHome": {

@@ -7,6 +7,7 @@
 import { listen } from '@tauri-apps/api/event';
 import { create } from 'zustand';
 import { trackedInvoke as invoke } from '../lib/diagnostics';
+import { excludeInstrumentalsEnabled, isInstrumentalTitle } from '../lib/import-filter';
 import { stableYoutubeThumbnail, YOUTUBE_TRACK_PREFIX } from '../lib/youtube';
 import { type LocalPlaylist, useLocalPlaylistsStore } from './local-playlists';
 import type { Track } from './player';
@@ -86,6 +87,7 @@ function ensureBridge() {
 
   void listen<SpotifyImportMatch>('spotify_import:match', (event) => {
     if (!currentRunIsActive(activeRunId) || stopRequested) return;
+    if (excludeInstrumentalsEnabled() && isInstrumentalTitle(event.payload.title)) return;
     matches.push(event.payload);
   });
 }

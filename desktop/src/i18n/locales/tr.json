@@ -655,7 +655,9 @@
     "import": "Ice aktar",
     "importYandex": "Yandex Music'ten ice aktar",
     "importYoutube": "YouTube'dan ice aktar",
-    "importSpotify": "Spotify'dan ice aktar"
+    "importSpotify": "Spotify'dan ice aktar",
+    "excludeInstrumentals": "Enstrümantalleri hariç tut",
+    "excludeInstrumentalsDesc": "Başlığında \"instrumental\" geçen içe aktarılan parçaları atla."
   },
   "eq": {
     "title": "Ekolayzir",
@@ -707,8 +709,8 @@
     "backgroundHint": "Ice aktarma arka planda surer, bu pencereyi kapatabilirsiniz"
   },
   "yt": {
-    "instructions": "Bir YouTube calma listesi veya video baglantisi yapistirin",
-    "hint": "Calma listesi hemen ice aktarilir; her parcanin sesi ilk oynatmada yt-dlp ile indirilir.",
+    "instructions": "Bir YouTube calma listesi, video veya kanal baglantisi yapistirin",
+    "hint": "Calma listesi, video ve kanal baglantilari hemen ice aktarilir. Kanallarda Releases sekmesi de eklenir; her parcanin sesi ilk oynatmada yt-dlp ile indirilir.",
     "urlPlaceholder": "https://www.youtube.com/playlist?list=...",
     "import": "Ice aktar",
     "importing": "Calma listesi okunuyor...",
@@ -735,6 +737,9 @@
     "replacedShort": "degistirildi",
     "replacedCount_one": "{{count}} parca sanatcinin yuklemesiyle degistirildi",
     "replacedCount_other": "{{count}} parca sanatcinin yuklemesiyle degistirildi",
+    "filteredCount_one": "{{count}} enstrümantal parça atlandı",
+    "filteredCount_other": "{{count}} enstrümantal parça atlandı",
+    "allFiltered": "Tüm parçalar filtrelendi — içe aktarılacak bir şey yok.",
     "cancelUpgrade": "Durdur"
   },
   "ytHome": {

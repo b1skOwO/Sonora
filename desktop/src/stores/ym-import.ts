@@ -3,6 +3,7 @@ import { create } from 'zustand';
 import { api, getSessionId } from '../lib/api';
 import { API_BASE } from '../lib/constants';
 import { trackedInvoke as invoke } from '../lib/diagnostics';
+import { excludeInstrumentalsEnabled } from '../lib/import-filter';
 import { queryClient } from '../lib/query-client';
 
 const PLAYLIST_NAME = 'Yandex Music';
@@ -363,6 +364,7 @@ async function startImportRun(token: string) {
       ymToken: trimmedToken,
       backendUrl: API_BASE,
       sessionId: getSessionId() || '',
+      excludeInstrumentals: excludeInstrumentalsEnabled(),
     });
 
     if (!currentRunIsActive(runId)) return;
