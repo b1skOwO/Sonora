@@ -9,7 +9,10 @@ export const LYRICS_SPLIT_MAX = 0.68;
 export const LYRICS_SPLIT_DEFAULT = 0.5;
 export const LYRICS_SPLIT_STEP = 0.03;
 
-export const clampSplit = (v: number): number => Math.max(LYRICS_SPLIT_MIN, Math.min(LYRICS_SPLIT_MAX, v));
+export const clampSplit = (v: number): number =>
+  Number.isFinite(v)
+    ? Math.max(LYRICS_SPLIT_MIN, Math.min(LYRICS_SPLIT_MAX, v))
+    : LYRICS_SPLIT_DEFAULT;
 
 interface OpenOptions {
   tab?: LyricsTab;

@@ -279,6 +279,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
 
   const setVolume = useCallback(
     (v: number) => {
+      if (!Number.isFinite(v)) return;
       const clamped = Math.round(Math.max(0, Math.min(VOLUME_MAX, v)));
       setVolumeState((prev) => {
         if (clamped === 0 && prev > 0) setVolumeBeforeMute(prev);
